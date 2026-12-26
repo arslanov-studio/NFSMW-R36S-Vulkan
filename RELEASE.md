@@ -1,5 +1,7 @@
 ## Русский
 
+> **Для запуска Vulkan на R36S нужна прошивка ROCKNIX с рабочим драйвером Vulkan.** Все испытания на реальном устройстве проводились на **PowKiddy RGB20 Pro с ROCKNIX**. На самой R36S сборку не тестировали.
+
 Полная сборка 1.0 для Linux ARM64. Скачайте **NFSMW-R36S-Vulkan-1.0.zip** в разделе Assets. Утилита проверки уже внутри. Исходники GitHub не заменяют архив для консоли.
 
 1. Распакуйте в `ports`.
@@ -9,6 +11,8 @@
 [Файлы, контрольные суммы и управление](https://github.com/arslanov-studio/NFSMW-R36S-Vulkan#ru)
 
 ## English
+
+> **Vulkan on the R36S requires ROCKNIX with a working Vulkan driver for this release.** All hardware testing was done on a **PowKiddy RGB20 Pro running ROCKNIX**. The build has not been tested on a physical R36S.
 
 Full 1.0 build for Linux ARM64. Download **NFSMW-R36S-Vulkan-1.0.zip** under Assets. The checker is included. GitHub source archives do not include the handheld runtime.
 

@@ -6,6 +6,8 @@
 
 ## Русский
 
+> **Для запуска Vulkan на R36S нужна прошивка ROCKNIX с рабочим драйвером Vulkan.** Все испытания на реальном устройстве проводились на **PowKiddy RGB20 Pro с ROCKNIX**. На самой R36S сборку не тестировали.
+
 **[Скачать порт 1.0 и проверку файлов](https://github.com/arslanov-studio/NFSMW-R36S-Vulkan/releases/download/v1.0/NFSMW-R36S-Vulkan-1.0.zip)** · [Скачать утилиту проверки для ПК](https://github.com/arslanov-studio/NFSMW-R36S-Vulkan/releases/download/v1.0/NFSMW-Check.html)
 
 Неофициальный порт для портативных консолей с 64-битным Linux. Версия 1.0 включает ядро ARM64, два графических режима, лаунчер, управление и утилиту проверки. Предыдущие версии устанавливать не нужно. **Игровые данные, `speed.exe` и `d3dx9_26.dll` в комплект не входят. Нужны оба файла и папки из вашей ПК-версии 2005 года.**
@@ -95,7 +97,7 @@
 
 ### Совместимость и диагностика
 
-Целевые устройства — R36S и аналогичные консоли с 64-битным Linux. Нужны Bash, SDL2 с поддержкой геймпада, OpenGL ES и glibc 2.34 или новее. Для Vulkan нужны glibc 2.36 или новее, загрузчик Vulkan и рабочий драйвер. На старых прошивках проверьте версию командой `getconf GNU_LIBC_VERSION`. Тесты предыдущих версий на устройстве проводились на PowKiddy RGB20 Pro с ROCKNIX. Все ревизии R36S и прошивки не проверены. В роликах возможны редкие рывки и потрескивание звука. Если они мешают, выберите «Пропускать».
+Целевые устройства — R36S и аналогичные консоли с 64-битным Linux. Нужны Bash, SDL2 с поддержкой геймпада, OpenGL ES и glibc 2.34 или новее. Для Vulkan нужны glibc 2.36 или новее, загрузчик Vulkan и рабочий драйвер. На старых прошивках проверьте версию командой `getconf GNU_LIBC_VERSION`. В роликах возможны редкие рывки и потрескивание звука. Если они мешают, выберите «Пропускать».
 
 После выхода из игры смотрите `ports/nfsmw-vk/mw09-report.txt`. Предыдущий запуск — `mw09-previous.txt`, подробный журнал — `mw09/game.log` в той же папке порта. Настройки находятся в `mw09/profile.cfg`, `mw09/language.cfg` и `mw09/movies.cfg`. Номер папки сохранён для совместимости с 0.9.x. Для сообщения об ошибке укажите устройство, прошивку, графический режим, разрешение и дальность. Удалите личные данные из журнала перед публикацией.
 
@@ -106,6 +108,8 @@
 <a id="en"></a>
 
 ## English
+
+> **Vulkan on the R36S requires ROCKNIX with a working Vulkan driver for this release.** All hardware testing was done on a **PowKiddy RGB20 Pro running ROCKNIX**. The build has not been tested on a physical R36S.
 
 **[Download the 1.0 port and file checker](https://github.com/arslanov-studio/NFSMW-R36S-Vulkan/releases/download/v1.0/NFSMW-R36S-Vulkan-1.0.zip)** · [Standalone file checker](https://github.com/arslanov-studio/NFSMW-R36S-Vulkan/releases/download/v1.0/NFSMW-Check.html)
 
@@ -196,7 +200,7 @@ Analog steering requires the default left/right steering pair on the left stick.
 
 ### Compatibility and support
 
-Targets R36S-class Linux ARM64 handhelds. Requires Bash, SDL2 with controller support, OpenGL ES and glibc 2.34 or newer. Vulkan needs glibc 2.36 or newer, the Vulkan loader and a working driver. Check older firmware with `getconf GNU_LIBC_VERSION`. Earlier builds were tested on a PowKiddy RGB20 Pro running ROCKNIX. Not every R36S revision or firmware has been tested. Occasional video stutter or audio crackle may remain. Choose Skip if necessary.
+Targets R36S-class Linux ARM64 handhelds. Requires Bash, SDL2 with controller support, OpenGL ES and glibc 2.34 or newer. Vulkan needs glibc 2.36 or newer, the Vulkan loader and a working driver. Check older firmware with `getconf GNU_LIBC_VERSION`. Occasional video stutter or audio crackle may remain. Choose Skip if necessary.
 
 After exiting, see `ports/nfsmw-vk/mw09-report.txt`. The previous report is `mw09-previous.txt` and the detailed log is `mw09/game.log` inside the port folder. Settings are stored in `mw09/profile.cfg`, `mw09/language.cfg` and `mw09/movies.cfg`. The directory name preserves 0.9.x compatibility. When reporting issues, include device, firmware, renderer, resolution and draw distance. Remove personal information from logs before sharing them.
 
