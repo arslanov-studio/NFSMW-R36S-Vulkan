@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>NFSMW · Проверка файлов / File check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eff3fa;background:radial-gradient(ellipse at top right,#1d3447,transparent 55%),#0b111d;min-height:100vh;font:16px/1.55 system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:clamp(20px,5vw,60px) 22px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #364556;padding-bottom:19px}
+strong{letter-spacing:2px;font-size:14px}i{display:inline-block;height:16px;width:6px;margin:0 24px 0 4px;background:#d5fc44;box-shadow:8px 0 #d5fc44,16px 0 #d5fc44;transform:skew(-20deg);vertical-align:-2px}
+h1{letter-spacing:-.04em;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:38px 0 14px}p{color:#bac7d8;margin:8px 0}button{cursor:pointer;font:inherit;font-weight:650;border:none;background:#d5fc44;padding:12px 22px;color:#101722;border-radius:8px}button:focus-visible{outline:3px solid #fff;outline-offset:4px}header button{font-size:14px;color:#e1eefa;background:#223145;padding:7px 15px}section{margin:26px 0 14px;border:1px dashed #5b738d;border-radius:16px;text-align:center;padding:32px 10px;background:#172333}section.over{border-color:#d5fc44;background:#25363e}section p{margin:11px 0 0;font-size:14px}article{padding:17px 20px;background:#192434;border-radius:12px;margin-bottom:10px;border-left:4px solid var(--mark);overflow-wrap:anywhere}article b{color:var(--mark)}article p{font-size:15px}code{color:#9faec1;font-size:12px;word-break:break-all}footer{margin:26px 0;font-size:14px;color:#abb9cc}.filename{font-weight:bold}small{font-weight:400;color:#aabacc}#hint{color:#51e7d2;font-size:14px;margin-bottom:24px}
+</style>
+<main>
+<header><strong><i></i>NFSMW · 1.0</strong><button id="lang">English</button></header>
+<h1 id="heading"></h1><p id="about"></p>
+<section id="drop"><button id="pick"></button><input hidden id="files" type="file" multiple accept=".exe,.dll"><p id="drag"></p></section>
+<p id="hint"></p><div id="results" aria-live="polite"></div><footer id="end"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const labels={
+ ru:['English','Проверка файлов порта','Выбери speed.exe и d3dx9_26.dll из своей установки игры. Можно сравнить несколько копий сразу.','Выбрать файлы','или перетащи их сюда','Проверка на этом устройстве. Файлы не запускаются и никуда не отправляются.','Неофициальная утилита для порта 1.0 под Linux ARM64. Проверяет совпадение файлов по SHA-256. Наличие игровых ресурсов и работу на консоли нужно проверять отдельно.','Совместим','Демоверсия','Другая сборка','Неизвестный файл','Не удалось проверить','байт','Скопируй в ports/nfsmw-vk/gamedata под именем ','Для этой сборки нужен EXE полной версии.','Эта версия speed.exe не подходит для текущего порта.','Совпадения с поддерживаемыми файлами нет.','Открой файл проверки в современном браузере и попробуй ещё раз.','Файл больше 32 МБ. Проверка пропущена.','Проверяю…'],
+ en:['Русский','Port file check','Select speed.exe and d3dx9_26.dll from your own game installation. You can compare several copies at once.','Choose files','or drop them here','Checked on your device. Files are never run or uploaded.','Unofficial utility for the Linux ARM64 port, version 1.0. Checks SHA-256 file matches only. Game data and device compatibility require separate testing.','Compatible','Demo version','Different build','Unrecognized file','Could not check','bytes','Copy into ports/nfsmw-vk/gamedata as ','This port requires an executable from the full game.','This speed.exe build is incompatible with this port.','No match for the supported files.','Open this checker in a modern browser and try again.','File exceeds 32 MB. Skipped.','Checking…']};
+let en=false,items=[],batch=0,busy=false;
+const known=new Map([
+ ['80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c',[7,'speed.exe']],
+ ['8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78',[7,'d3dx9_26.dll']],
+ ['5fb06c926718a799e85bafbc3b13b4dbd7809cffcb396d44dc95b80348ed3573',[8]],
+ ['1f1ee0f553d574da3fc40df5bf28059a8200a9f66bef1f1be7838c0095c10e62',[9]]]);
+function draw(){
+ let l=en?'en':'ru',t=labels[l];document.documentElement.lang=l;
+ ['lang','heading','about','pick','drag','hint','end'].forEach((id,i)=>$(id).textContent=t[i]);
+ $('results').replaceChildren();
+ for(const row of items){
+   let {name,size,hash,status,file}=row,card=document.createElement('article');
+   card.style.setProperty('--mark',status===7?'#d5fc44':'#ffc386');
+   function add(tag,str){let node=document.createElement(tag);node.textContent=str;card.append(node);return node}
+   add('b',t[status]);add('div',name).className='filename';add('small',size.toLocaleString(l)+' '+t[12]);
+   add('p',status===7?t[13]+file:row.skip?t[18]:t[status+6]);if(hash)add('code','SHA-256  '+hash);
+   $('results').append(card);
+ }
+ if(busy)$('results').append(t[19]);
+}
+async function check(list){
+ const token=++batch;items=[];busy=true;draw();
+ for(const f of Array.from(list)){
+   const row={name:f.name,size:f.size,status:11,skip:f.size>33554432};
+   if(!row.skip)try{
+     row.hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+     [row.status,row.file]=known.get(row.hash)||[10];
+   }catch{}
+   if(token!==batch)return;
+   items.push(row);
+ }
+ busy=false;draw();
+}
+$('lang').onclick=()=>{en=!en;draw()};$('pick').onclick=()=>$('files').click();
+$('files').onchange=e=>{check([...e.target.files]);e.target.value=''};
+window.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+window.ondragleave=()=>$('drop').classList.remove('over');
+window.ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');check([...e.dataTransfer.files])};draw();
+</script></html>

@@ -1,0 +1,39 @@
+NFSMW Vulkan 0.6 • Linux ARM64 experimental adapter
+Graphics add-on for NFSMW-R36S Aggressive 1.1, base SHA-256
+9fbd694b1eb57562f8655707568e9949d007146bfc35732cd62ed5b01156c48f
+Updated for 1.0. This directory covers only the renderer.
+The 1.0 launcher prepares the same Vulkan executable used in the 0.6 tests.
+It connects the host's window creation and guest D3D9 API calls to the mw_* exports.
+The existing recompilation runtime, game code, input and audio stay in the base port.
+The GLES copy remains available and unchanged.
+
+Upstream references
+https://github.com/urhate/asd
+https://github.com/codepdbh/nfsmwpc-recompiled/tree/dfa540937f6b0548e1a6974d3d2ae0deb243fd05/android/app/src/main/cpp
+https://github.com/manuelpllull/nfsu2-recompiled-r36s/tree/50a2fe4b8037719c8ce577fbb4a471d5f2084d6b/ports/dxvk_android
+https://github.com/Joshua-Ashton/dxvk-native/tree/c8dc91fabd00cac11d697ccf07426e798393cd40
+DXVK Native 1.9.2b is an altered build. See ../../licenses/DXVK-LICENSE.txt.
+SDL2, Vulkan Loader, GLES and system libraries are supplied by the firmware.
+
+Module build notes
+Use the pinned DXVK Native tree, prepare.py and shaders.py in the above R36S
+repository. In a local build directory, put the prepared DXVK output in dx/
+and link mc/ to the above Most Wanted Android cpp directory. Build shaders with
+glslangValidator and spirv-val for Vulkan 1.1. Apply adjust-dxvk.py, fix41.py, fix42.py and fix06.py in that order.
+Add the folder containing mw06_stats.h to your include path.
+The version string in dx/version.h was set to native-1.9.2b-mw04-linux-arm64.
+The adapter replaces Android WSI with an SDL2 instance-extension and surface
+provider, and uses the guest D3D9 bridge with CPU DXT support.
+Compiler target is aarch64-linux-gnu GCC 12. Use PIC and GNU C++17 for the
+C++ files in dxvk-sources.txt, window.cpp and bridge.cpp, with
+-DDXVK_NATIVE -DDXVK_PLATFORM_LINUX -DNOMINMAX -Idx -Idx/include -Idx/src/util
+-Idx/include/native -Idx/include/native/windows -Idx/include/native/directx
+-Idx/generated -Imc -include cstdint -include limits
+Compile sha1.c as C. Link libmw4.so with -Wl,-Bsymbolic-functions,-soname,libmw4.so
+-static-libstdc++ -static-libgcc -Wl,--no-as-needed -lSDL2 -lvulkan -ldl -pthread -lGLESv2
+The old executable still imports GLES symbols used only by its retired renderer.
+No headless test backend is enabled in the shipped build.
+
+The GLES and Vulkan paths both use pad09.so. A rebuilt renderer may differ
+in its digest. Check its compatibility before updating the SHA-256 in the
+shell launcher. Both DXVK state and driver caches are in mw09/cache.
